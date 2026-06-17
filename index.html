@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benchmark Atlas — AI Benchmark Directory</title>
+  <meta name="description" content="A curated directory of the most useful AI benchmark leaderboards, organized by what they actually measure." />
+  <meta property="og:title" content="Benchmark Atlas — AI Benchmark Directory" />
+  <meta property="og:description" content="A curated directory of the most useful AI benchmark leaderboards, organized by what they actually measure." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Benchmark Atlas — AI Benchmark Directory" />
+  <meta name="twitter:description" content="A curated directory of the most useful AI benchmark leaderboards, organized by what they actually measure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="Benchmark Atlas home">
+        <span class="brand-mark">BA</span>
+        <span>Benchmark Atlas</span>
+      </a>
+      <div class="nav-links">
+        <a href="#directory">Directory</a>
+        <a href="#matrix">Matrix</a>
+        <a href="#method">Method</a>
+      </div>
+    </nav>
+
+    <section id="top" class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Generated with GLM‑5.2 via Merge Gateway</div>
+        <h1>All the AI benchmark signals worth checking, in one place.</h1>
+        <p class="hero-subtitle">Benchmark Atlas organizes the messy universe of AI evals by what they measure: human preference, coding, agents, math, science reasoning, multimodal understanding, factuality, safety, and cost/performance.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#directory">Browse benchmarks</a>
+          <a class="button secondary" href="#matrix">Pick the right eval</a>
+        </div>
+      </div>
+      <aside class="scorecard" aria-label="Site summary">
+        <div class="score-row"><span>Benchmarks tracked</span><strong id="bench-count">17</strong></div>
+        <div class="score-row"><span>Categories</span><strong id="cat-count">14</strong></div>
+        <div class="score-row"><span>Best for</span><strong>Model selection</strong></div>
+        <div class="mini-chart">
+          <div style="--h:80%"></div><div style="--h:46%"></div><div style="--h:68%"></div><div style="--h:92%"></div><div style="--h:58%"></div><div style="--h:74%"></div>
+        </div>
+        <p>No exact rankings are hardcoded because live leaderboards change. Each card links to the canonical source.</p>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section intro">
+      <div class="section-head">
+        <span class="kicker">Why this exists</span>
+        <h2>No single benchmark is “the best.” The right benchmark depends on the job.</h2>
+      </div>
+      <div class="principles">
+        <article><span>01</span><h3>Preference ≠ capability</h3><p>Arena-style rankings are great for taste and helpfulness, but they do not replace task-specific coding, tool-use, or science benchmarks.</p></article>
+        <article><span>02</span><h3>Static tests age fast</h3><p>Model labs can overfit to popular evals. Prefer live, contamination-resistant, or recently updated benchmarks when possible.</p></article>
+        <article><span>03</span><h3>Use a basket</h3><p>For a production choice, combine quality, latency, price, context window, tool-calling, reliability, and your own private evals.</p></article>
+      </div>
+    </section>
+
+    <section id="directory" class="section directory">
+      <div class="section-head row">
+        <div>
+          <span class="kicker">Directory</span>
+          <h2>Benchmark leaderboards</h2>
+        </div>
+        <div class="controls">
+          <label class="search-wrap">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Try coding, agents, math, factuality…" />
+          </label>
+          <label class="select-wrap">
+            <span>Category</span>
+            <select id="category-filter"><option value="all">All categories</option></select>
+          </label>
+        </div>
+      </div>
+      <div id="chips" class="chips" aria-label="Benchmark category filters"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section id="matrix" class="section matrix-section">
+      <div class="section-head">
+        <span class="kicker">Decision matrix</span>
+        <h2>Which benchmark should you trust for which decision?</h2>
+      </div>
+      <div class="matrix">
+        <div class="matrix-row head"><span>If you care about…</span><span>Start with…</span><span>Then verify with…</span></div>
+        <div class="matrix-row"><span>General user preference</span><span>LMArena, SEAL, Vellum</span><span>Your product prompts and user data</span></div>
+        <div class="matrix-row"><span>Software engineering agents</span><span>SWE-bench Verified, Aider</span><span>Repo-specific bugfix tasks</span></div>
+        <div class="matrix-row"><span>Code generation</span><span>LiveCodeBench, BigCodeBench</span><span>Unit tests, integration tests, style constraints</span></div>
+        <div class="matrix-row"><span>Tool calling / agents</span><span>BFCL, tau-bench</span><span>Real workflow traces and API sandboxes</span></div>
+        <div class="matrix-row"><span>Science and hard reasoning</span><span>GPQA, MMLU-Pro, MathArena</span><span>Expert review and domain-specific evals</span></div>
+        <div class="matrix-row"><span>Vision + multimodal</span><span>MMMU</span><span>Your image/document set</span></div>
+        <div class="matrix-row"><span>Abstract reasoning</span><span>ARC-AGI / ARC Prize</span><span>Fresh puzzles and out-of-distribution tasks</span></div>
+      </div>
+    </section>
+
+    <section id="method" class="section method">
+      <div class="method-card">
+        <span class="kicker">Method</span>
+        <h2>How to use Benchmark Atlas</h2>
+        <ol>
+          <li><strong>Choose the task family.</strong> Coding, chat, math, agents, multimodal, factuality, or cost/performance.</li>
+          <li><strong>Check at least two public leaderboards.</strong> Look for consistency across independent evals.</li>
+          <li><strong>Read the caveats.</strong> Static contamination, prompt format, judge model bias, and hidden latency costs can change the conclusion.</li>
+          <li><strong>Run your own eval.</strong> Public benchmarks narrow the list; private tasks pick the winner.</li>
+        </ol>
+      </div>
+      <div class="method-card warning">
+        <span class="kicker">Caveat</span>
+        <h2>Leaderboards are maps, not territory.</h2>
+        <p>Do not use this site as a source of current rank order. It is a launchpad to the canonical live leaderboards and a guide to what each benchmark is good for.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Benchmark Atlas prototype. Sources verified by live page fetch where accessible; content generated/assisted with GLM‑5.2 via Merge Gateway.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
